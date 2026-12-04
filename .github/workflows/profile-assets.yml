@@ -31,13 +31,21 @@ jobs:
           GH_LOGIN: ${{ github.repository_owner }}
         run: python3 scripts/build_stats.py
 
-      - name: Commit if changed
+      - name: Collect generated cards
         run: |
-          # commit as you, so the only contributor on the repo is you
-          git config user.name "Harishram4106"
-          git config user.email "182080538+Harishram4106@users.noreply.github.com"
-          git add assets/heatmap.svg assets/stats.svg assets/streak.svg assets/languages.svg
-          git diff --cached --quiet && exit 0
-          git commit -m "chore: refresh profile stats"
-          git pull --rebase origin main
-          git push
+          mkdir -p stats-out
+          cp assets/heatmap.svg assets/stats.svg assets/streak.svg assets/languages.svg stats-out/
+
+      # Publish the cards to the separate "stats" branch instead of main.
+      # Commits on a non-default branch don't count toward the contribution graph,
+      # so the daily refresh no longer adds green squares or inflates the streak.
+      # The branch is force-replaced with a single commit on each run.
+      - name: Push cards to stats branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: stats
+          build_dir: stats-out
+          author: Harishram4106 <182080538+Harishram4106@users.noreply.github.com>
+          committer: Harishram4106 <182080538+Harishram4106@users.noreply.github.com>
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

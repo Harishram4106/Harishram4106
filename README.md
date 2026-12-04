@@ -352,14 +352,14 @@ Agentic AI and gamification for an AI-driven, decentralized learning platform.
 ## `> git stats --global`
 
 <p align="center">
-  <img src="./assets/heatmap.svg" width="100%" alt="Terminal-style GitHub contributions heatmap" />
+  <img src="https://raw.githubusercontent.com/Harishram4106/Harishram4106/stats/heatmap.svg" width="100%" alt="Terminal-style GitHub contributions heatmap" />
 </p>
 <p align="center">
-  <img src="./assets/stats.svg" width="49%" alt="GitHub stats" />
-  <img src="./assets/streak.svg" width="49%" alt="Contribution streak" />
+  <img src="https://raw.githubusercontent.com/Harishram4106/Harishram4106/stats/stats.svg" width="49%" alt="GitHub stats" />
+  <img src="https://raw.githubusercontent.com/Harishram4106/Harishram4106/stats/streak.svg" width="49%" alt="Contribution streak" />
 </p>
 <p align="center">
-  <img src="./assets/languages.svg" width="99%" alt="Most used languages" />
+  <img src="https://raw.githubusercontent.com/Harishram4106/Harishram4106/stats/languages.svg" width="99%" alt="Most used languages" />
 </p>
 
 ---

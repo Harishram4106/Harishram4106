@@ -14,7 +14,7 @@ The steps use the GitHub website, so you don't need git on your machine.
 | `scripts/build_heatmap.py` | Rebuilds the heatmap from your real contributions |
 | `scripts/build_stats.py` | Builds `assets/stats.svg`, `assets/streak.svg` and `assets/languages.svg` from your GitHub data |
 | `scripts/build_hero.py` | Rebuilds the hero card, for example with a new photo or new title |
-| `.github/workflows/profile-assets.yml` | Runs both scripts daily and commits the results under your name |
+| `.github/workflows/profile-assets.yml` | Runs both scripts daily and publishes the cards to the `stats` branch, so `main` and your contribution graph stay clean |
 
 ## Steps
 
@@ -23,7 +23,7 @@ The steps use the GitHub website, so you don't need git on your machine.
 3. **Add the workflow.** macOS hides folders that start with a dot, so create this one by hand:
    **Add file → Create new file**, name it exactly `.github/workflows/profile-assets.yml`, paste in the contents of that file from this folder, and commit.
 4. **Let the workflow push.** Go to **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and click **Save**.
-5. **Run it once.** Open the **Actions** tab, pick **Profile assets**, and click **Run workflow**. About a minute later, `assets/heatmap.svg` shows your real contribution count and grid. After that it refreshes every day on its own.
+5. **Run it once.** Open the **Actions** tab, pick **Profile assets**, and click **Run workflow**. About a minute later, the `stats` branch appears with `heatmap.svg`, `stats.svg`, `streak.svg` and `languages.svg`, which the README loads from there. After that it refreshes every day on its own.
 6. **Check the snake.** The snake section reuses the `output` branch your current README already uses, so it keeps working as long as your existing snake workflow stays in the repo.
 
 ## Optional
